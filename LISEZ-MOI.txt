@@ -1,0 +1,10 @@
+Dither Lab 2.1 — version finale
+Installation : bash install.command
+Documentation : README.md
+SVG : fidélité maximale uniquement.
+
+Export 2.1 : fichier unique enregistré directement avec un nom lié au traitement ; dossier uniquement pour plusieurs fichiers.
+
+Nommage : nom_source_traitement.svg ou .png ; anciens projets sans nom source : image_traitement.
+
+2.1 : correction de la transmission du nom source lors du chargement. Les anciens projets portant un nom erroné ne peuvent pas retrouver automatiquement le nom original. Moteur graphique inchangé.
