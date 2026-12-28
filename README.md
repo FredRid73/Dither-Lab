@@ -1,7 +1,7 @@
 # Dither Lab 2.2.3
 
-**Atelier de tramage et de simulation d’impression pour macOS.**  
-**Halftone and print-simulation studio for macOS.**
+**Application macOS de traitement graphique : tramage, risographie, sérigraphie et photocopie.**  
+**macOS graphics processing application: halftones, risograph, screen printing and photocopying.**
 
 [Français](#français) · [English](#english) · [Historique / Changelog](CHANGELOG.md)
 
