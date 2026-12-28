@@ -1,3 +1,155 @@
+DITHER LAB 2.2.3 — FINALISATION
+
+- Épaisseur des lignes : de 25 à 250 % (valeur par défaut : 100 %), pour les trames droites, croisées et ondulées.
+- Le pas de pixel reste réglable de 1 à 128 px. Aucun autre changement dans les traitements ou les exports.
+- Les projets 2.2.2 avec une épaisseur supérieure à 250 % sont ramenés à 250 % à l’ouverture.
+
+--- HISTORIQUE 2.2.2 ---
+
+DITHER LAB 2.2.2 — DERNIERS AJUSTEMENTS
+
+- Pas de pixel : maximum 128 px au lieu de 16 px ; paramètre commun aux traitements qui l’affichent, dont Bayer 8 × 8. Valeur usine inchangée. À 128 px, une matrice complète couvre environ 1 024 × 1 024 pixels source, à pleine résolution.
+- Épaisseur des lignes : maximum 400 % au lieu de 175 %, pour les lignes droites, croisées et ondulées. Valeur usine inchangée (100 %). Les traits peuvent se rejoindre dans les ombres.
+- Aucun changement des algorithmes de rendu, de l’export SVG, de l’interface ou des palettes.
+- Installation : quitter Dither Lab, décompresser dans un nouveau dossier, puis exécuter bash install.command.
+
+--- HISTORIQUE 2.2.1 ---
+
+DITHER LAB 2.2.1 — FINITIONS
+- Icônes de réinitialisation : niveaux indépendants et traitement complet, couleurs comprises. Infobulles FR/EN.
+- Trame de points : pas de pixel masqué, échantillonnage tonal interne de 2 px ; espacement en pixels source, indépendant du zoom.
+- Espacement principal et secondaire : maximum 800 px (ancien 60). Ondulations : amplitude jusqu'à 800 px (ancien 60), période jusqu'à 2400 px (ancien 200). Les curseurs réservent leur première moitié aux anciennes plages, la saisie numérique reste précise.
+- Diffusion d'erreur : contraste et focus du champ de perturbation revus.
+- Motif personnalisé : le losange par défaut est exporté en tracés géométriques groupés ; les SVG compatibles gardent leur motif natif réutilisé ; pour PNG ou SVG non natif le contour du motif est vectorisé une seule fois à partir du masque. Les contours géométriques sont une approximation du contour raster et de son anticrénelage ; PNG inchangé.
+- Tramage numérique dense : traits vectoriels horizontaux de largeur un pixel de la grille, regroupés en tracés ; aucun pixel perdu. Illustrator peut vectoriser les contours de ces traits si nécessaire. Pour les autres traitements raster, export à partir de la grille de calcul plutôt que de l'image déjà agrandie.
+- SVG couleur : champ de chrominance quantifié à 16 valeurs par canal, écart d'au plus 8/255 par canal dans le champ chromatique, rectangles consécutifs fusionnés. Le PNG et la couleur de l'aperçu restent inchangés. Le masque demeure présent pour les effets couleur ; les fichiers très denses peuvent toujours être lourds. Les encres indépendantes des simulations d'impression restent inchangées.
+- Tests Linux : 21 modes monochromes comparés à la 2.2 sur mire synthétique, identiques aux valeurs par défaut ; plages étendues testées ; sept SVG ouverts/rastérisés dans Inkscape. Test du nouveau tramage dense exactement identique pixel par pixel sur une mire binaire. Sur PNG Floyd–Steinberg fourni (7 728 × 5 152 px), nouveau SVG de 55 Mo environ contre 121 Mo dans l'archive (revectorisation du PNG à pleine taille, mêmes pixels, pas de test d'ouverture du fichier de 55 Mo dans Illustrator).
+- À vérifier sur macOS : installation, déplacement des curseurs, réinitialisations et focus natif WebKit, ouverture des SVG couleur et lourds dans Illustrator. Aucun test de compilation native sur ce système Linux.
+INSTALLATION : décompresser, puis bash install.command dans le dossier DitherLab-2.2.1.
+
+--- HISTORIQUE 2.2 ---
+
+DITHER LAB 2.2 — HARMONISATION DES TRAITEMENTS ET COULEURS SOURCE
+
+- Chaque traitement possède un bouton « Tout réinitialiser (traitement et couleurs) ». Il rétablit les niveaux, le pas de pixel, les paramètres spécifiques, la palette et l’inversion ; il conserve l’image et le motif importés. Les paramètres communs (niveaux, palette, pas de pixel) sont partagés entre les traitements.
+- « Réinitialiser les niveaux » reste indépendant et remet les cinq valeurs tonales à 0 / 1 / 255 / 0 / 255.
+- « Conserver les couleurs d’origine » : option désactivée initialement, mémorisée dans le projet et les préréglages. Seuil reste un traitement binaire à deux couleurs. Les variantes des lignes et de la diffusion d’erreur partagent leur option de couleur.
+- Postérisation : quantification des canaux RVB. Trames, pointillisme et photocopie : dépôt d’encre local dérivé des couleurs source et couverture issue du traitement. Le champ chromatique est échantillonné à 768 px maximum sur le grand côté, sans réduire la définition du masque/traitement ; les teintes sont donc une approximation locale. La palette d’encre fixe est inactive en mode source, et le papier est conservé (sauf postérisation).
+- Risographie et sérigraphie : séparation cyan-magenta-jaune et superposition des encres, avec réglages indépendants. Les anciens calques manuels sont retrouvés à la désactivation de l’option. Simulation graphique, pas épreuve colorimétrique certifiée.
+- SVG couleur : tracés vectoriels + champ de couleurs vectoriel sous masque de luminance ; aucune image incorporée. L’ouverture et l’édition dans Illustrator doivent être confirmées sur Mac. L’option SVG léger de la photocopie n’est pas proposée en mode couleur.
+- Stochastique circulaire : diamètre minimal 1 px (ancien minimum 2 px ; valeur usine 16 px inchangée). Sur des trames très denses, aperçu tonal allégé possible ; export exact à diamètre demandé, dans les limites de poids existantes.
+- Pointillisme organique : diamètre usine 10 px au lieu de 36 px ; variation usine 40 % au lieu de 65 % ; densité 100 %. Compensation du recouvrement et de la variation de taille. Le diamètre reste réglable jusqu’à 120 px pour les effets abstraits. Les anciennes valeurs restent importables, mais le rendu organique est recalibré.
+- Vérification du moteur en environnement Linux (Canvas natif Node), mais pas de test du binaire Swift/WebKit sur macOS. Voir PROTOCOLE-TESTS-2.2.txt et VERIFICATIONS-2.2.txt.
+
+INSTALLATION : depuis le dossier décompressé, exécuter bash install.command. Les sources et le script de compilation sont inclus.
+
+--- HISTORIQUE 2.1.33 ---
+
+DITHER LAB 2.1.33 — POUSSIÈRES ET CALCUL PHOTOCOPIE
+
+- Poussières progressives : densité normalisée, formes irrégulières et tailles variées.
+- Même logique de texture pour le pas de pixel 1 et 2, et pour l'aperçu.
+- L'accumulation des poussières avec les passages est modérée.
+- Calcul optimisé, notamment quand les effets sont désactivés.
+- Conservation du rendu sans poussières (vérification pixel par pixel).
+- Interface, autres traitements, formats de projets et méthodes d'export inchangés.
+- Attention : les anciens projets contenant des poussières donnent un rendu différent.
+- Vérification sur Mac nécessaire ; voir PROTOCOLE-TESTS-2.1.33.txt.
+
+Installation : quitter Dither Lab, décompresser dans un nouveau dossier,
+puis exécuter bash install.command. Conserver la version précédente.
+
+--- HISTORIQUE 2.1.32 ---
+
+DITHER LAB 2.1.32 — APERÇU PHOTOCOPIE RÉACTIF
+
+- Deux voies de calcul indépendantes : aperçu rapide et résultat définitif.
+- Aperçu de travail actualisé pendant les réglages (480 px maximum).
+- Annulation des calculs définitifs obsolètes.
+- Affinage après relâchement et une courte temporisation.
+- La couverture des poussières est approximée dans le seul aperçu réduit.
+- Rendu définitif, courbe des réglages, projets, exports et autres
+  traitements inchangés. Le SVG Photocopie reste à améliorer séparément.
+- Vérification sur Mac nécessaire ; voir PROTOCOLE-TESTS-2.1.32.txt.
+
+Installation : quitter Dither Lab, décompresser dans un nouveau dossier,
+puis exécuter bash install.command. Conserver la version précédente.
+
+--- HISTORIQUE 2.1.31 ---
+
+DITHER LAB 2.1.31 — FLUIDITÉ PHOTOCOPIE / XEROX
+
+- Calcul Photocopie déporté dans un worker en arrière-plan.
+- Réutilisation de la source, du calcul tonal et des buffers de passes.
+- Pas de recalcul pour les paramètres d'un effet désactivé.
+- Dernier réglage prioritaire ; calcul complet au relâchement.
+- Rendu et exports conservés, sans changement des autres traitements.
+- Interface de la 2.1.30 conservée.
+- Tests moteur : identité pixel par pixel avec 2.1.30.
+  Voir VERIFICATIONS-2.1.31.txt et PROTOCOLE-TESTS-2.1.31.txt.
+- Performances natives macOS à confirmer.
+Installation : quitter Dither Lab, décompresser dans un nouveau dossier,
+puis exécuter bash install.command. Conserver la version précédente.
+
+--- HISTORIQUE 2.1.30 ---
+
+DITHER LAB 2.1.30 — RETOUCHES ERGONOMIQUES
+
+Version 2.1.29 conservée à l’identique, en dehors de deux retouches visuelles :
+- suppression des petites flèches d’incrémentation des champs numériques ;
+  conservation de la saisie directe, des réglettes et des flèches clavier ;
+- espacement de 12 px entre les boutons des dialogues de préréglages.
+Aucun changement des traitements, de la résolution, des encres, des préréglages,
+du PNG ou du SVG. Les contrôles natifs +/− du zoom sont conservés.
+
+--- HISTORIQUE 2.1.29 ---
+
+DITHER LAB 2.1.29 — RISOGRAPHIE : EXPORT SVG COMPACT
+Installation : quitter Dither Lab, décompresser dans un nouveau dossier,
+puis exécuter bash install.command. Conserver la version précédente.
+
+- Un seul SVG, 100 % vectoriel, un groupe par encre.
+- Simplification automatique de la géométrie des risographies FM denses
+  (facteur 2 à 4). Le grain devient légèrement plus grossier ; le PNG
+  demeure la référence et reste inchangé.
+- Même format physique, couleurs, fusions, opacités et ordre des encres.
+- Sur le poisson complet : fichier 26,64 → 6,63 Mo, 71 → 27 chemins
+  complexes, 7,70 → 1,80 million de segments horizontaux/verticaux.
+- Aucune modification du PNG, de l’aperçu, de la sérigraphie, des autres
+  traitements ou des réglages.
+- Le comportement dans Illustrator doit être confirmé ; le fichier a
+  été testé indépendamment avec Inkscape. Voir VERIFICATIONS-2.1.29.txt.
+
+--- HISTORIQUE 2.1.28 ---
+DITHER LAB 2.1.28 — risographie / Illustrator
+Installation : quitter Dither Lab, décompresser dans un nouveau dossier,
+puis exécuter bash install.command. Conserver la version précédente.
+
+RISOGRAPHIE
+- Un seul SVG vectoriel, nommé nom_source_risographie.svg.
+- Un groupe nommé par encre, avec couleurs, ordre, opacités et fusions.
+- Suppression du composite RVB de diagnostic et de son sélecteur.
+- PNG et séparations PNG indépendantes conservés ; la rubrique type
+  est masquée lorsqu'on choisit uniquement SVG.
+- Grain, résolution, couleurs, calcul des masques, aperçu inchangés.
+- Les tracés binaires sont regroupés par bandes adaptatives dont
+  la hauteur dépend de leur complexité. Recouvrement opaque d'un pixel
+  de chaque côté à l'intérieur d'une même encre. Les pixels restent exacts
+  à la résolution de calcul ; les limites de bandes peuvent apparaître
+  en mode Contour. Les tracés restent entièrement vectoriels.
+- Les encres continues gardent leur implémentation alpha exacte.
+- Ne pas confondre nombre d'éléments SVG et nombre de points d'ancrage.
+  Le nombre de points reste élevé sur une grande image à grain très fin.
+- Sérigraphie, photocopie et autres moteurs inchangés.
+- Les réglages de projets et préférences sont conservés.
+
+Validation sur le SVG COMPLET fourni (3584 × 5376 px, 300 ppp) :
+rendu exact à chaque pixel dans Inkscape. 1005 éléments path avant,
+71 après ; 8,07 millions de segments avant, 7,70 millions après.
+Les temps d'ouverture/rendu Illustrator doivent être confirmés sur Mac.
+Voir VERIFICATIONS-2.1.28.txt.
+
+--- Historique de la version de référence ---
 Dither Lab 2.1 — version finale
 Installation : bash install.command
 Documentation : README.md
@@ -8,3 +160,54 @@ Export 2.1 : fichier unique enregistré directement avec un nom lié au traiteme
 Nommage : nom_source_traitement.svg ou .png ; anciens projets sans nom source : image_traitement.
 
 2.1 : correction de la transmission du nom source lors du chargement. Les anciens projets portant un nom erroné ne peuvent pas retrouver automatiquement le nom original. Moteur graphique inchangé.
+
+2.1.16 — Test intermédiaire : aperçu stippling à densité constante, résolution temporaire 1024 px, calcul final sans temporisation. Autres moteurs inchangés.
+
+2.1.16 : cache tonal de la trame personnalisée, transformations SVG matricielles, géométrie native non collectée pendant le geste. Écrêtage conservé pour préserver les bords. Profil ICC Illustrator non résolu.
+
+2.1.16 : restauration du masque SVG unique de la 2.1.14. Aucun découpage géométrique. Avertissement SVG Tiny possible dans Illustrator.
+
+2.1.17 — Version de validation du masque unique : structure vectorielle confirmée dans Illustrator. Moteur conservé à l’identique ; aucune nouvelle optimisation géométrique.
+
+2.1.18 — Trame de lignes : rubans vectoriels avec masque unique ; réimportation des SVG Dither Lab à la résolution du viewBox (proportions inchangées). Autres traitements conservés.
+
+2.1.19 — Préréglages : boutons regroupés, état modifié, réapplication explicite, mémorisation du motif et des décalages. Moteurs et exports de la 2.1.18 conservés.
+
+2.1.20 — Nomenclature : 5 familles, menus textuels (lignes, stochastique,
+diffusion), réglages avancés pour le pas de pixel dans les trames régulières.
+Les 20 modes, paramètres, moteurs, exports, projets et préréglages sont conservés.
+Les 6 diffusions restent accessibles pour comparaison visuelle.
+Installation : dans ce nouveau dossier décompressé, exécuter bash install.command.
+
+
+2.1.21 — Version d’essai ergonomie et performances.
+Plein écran au démarrage ; original/résultat avec séparateur mobile ; trois qualités d’aperçu ; pas de pixel directement accessible ; flèches circulaires annuler/rétablir.
+Diffusion : trois méthodes principales, intensité plafonnée à 100 %, anciens projets et préréglages compatibles.
+Calcul des trames fractionné et annulable ; aperçu points très dense optimisé. Export pleine résolution et géométries SVG préservés.
+Ne pas supprimer les versions précédentes avant validation dans Illustrator et sur macOS.
+
+2.1.22 — Quatre traitements distincts
+- FM circulaire : cercles de diamètre fixe, centres générés en coordonnées continues. Les points des tons clairs sont séparés ; des centres supplémentaires s’activent pour les tons plus denses. Ce n’est pas un arrondi du tramage bitmap.
+- Bruit binaire : ancien tramage aléatoire sur pixels carrés, conservé dans Tramage numérique.
+- Pointillisme organique : libre répartition, diamètre variable selon les tons, variation et densité artistiques. Les ombres peuvent rester texturées ; ce n’est pas une trame calibrée.
+- Diffusion d’erreur : Floyd–Steinberg et Atkinson dans le menu principal. Jarvis et les autres méthodes restent disponibles si un ancien projet/préréglage les utilise. Le bouton de réinitialisation de la rubrique rétablit seuil 128, diffusion 100 %, perturbation 0 et pas 1. Calcul de l’aperçu fractionné ; la diffusion à l’export reste inchangée.
+- Graine : valeur numérique enregistrée, bouton Redistribuer pour changer la disposition sans changer les réglages. La même graine et les mêmes réglages produisent la même disposition.
+- SVG des deux nouveaux modes : vrais arcs vectoriels, bords découpés physiquement, fond indépendant, pas de masque ni d’image incorporée. Comme toute trame fine, les tracés peuvent se chevaucher dans les ombres et le fichier peut devenir volumineux.
+- Les diamètres très petits sur de grandes images peuvent être limités par un budget d’environ 650 000 centres candidats. Le diamètre effectif est signalé, dans le panneau et dans la barre d’état. La trame FM est une simulation graphique calibrée numériquement, non un RIP certifié pour l’impression offset.
+- Mire intégrée : onze valeurs de couverture, un dégradé, une sphère et des détails. Les projets antérieurs gardent leurs modes d’origine ; FM historique et pointillisme historique sont visibles uniquement au chargement d’un ancien traitement.
+- Tests locaux : syntaxe JavaScript et shell, cohérence des menus (simulation), couverture tonale, stabilité de la graine, équivalence SVG/raster avec un moteur de rendu local, équivalence des 6 diffusions aperçu/export et compatibilité des anciens paramètres. La compilation Swift et l’ouverture dans Illustrator devront être vérifiées sur macOS.
+
+2.1.23 — Corrections ciblées
+- Épaisseur des lignes : 25–175 %, 100 % = ancienne valeur.
+- FM : vrais diamètres de 2 à 80 px. Le pointillisme utilise un diamètre
+  de référence de 2 à 120 px. Aucun agrandissement automatique.
+- Variation du diamètre organique indépendante de la position des points.
+- Export SVG natif des points AM, sans rectangles de vectorisation bitmap.
+- Saisie numérique et curseurs synchronisés.
+- Aperçu tonal allégé signalé à faible résolution lorsque nécessaire ;
+  diamètre exact à pleine résolution et à l'export.
+- Export dense : avertissement, calcul annulable pour FM/organique et
+  limite explicite des tracés circulaires SVG autour de 250 Mo.
+- Les autres moteurs, notamment photocopie, ne changent pas.
+Vérifications : VERIFICATIONS-2.1.23.txt. Quitter les anciennes instances,
+puis dans le dossier décompressé : bash install.command.

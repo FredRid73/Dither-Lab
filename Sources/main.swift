@@ -12,8 +12,8 @@ final class App: NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKUIDe
   let language=NSPopUpButton(frame:NSRect(x:175,y:82,width:175,height:26));language.addItems(withTitles:["Automatic / Système","Français","English"]);let codes=["auto","fr","en"];language.selectItem(at:codes.firstIndex(of:UserDefaults.standard.string(forKey:"dlLanguage") ?? "auto") ?? 0)
   let theme=NSPopUpButton(frame:NSRect(x:175,y:44,width:175,height:26));theme.addItems(withTitles:["Graphite / Lime","Graphite / Orange","Graphite / Bordeaux","Graphite / Neutral"]);let themes=["lime","orange","bordeaux","neutral"];theme.selectItem(at:themes.firstIndex(of:current) ?? 0)
   for (label,y) in [(english ? "Language" : "Langue",82),(english ? "Theme" : "Thème",44)] {let l=NSTextField(labelWithString:label);l.frame=NSRect(x:0,y:y,width:170,height:24);panel.addSubview(l)}
-  let full=NSButton(checkboxWithTitle:english ? "Launch in full screen" : "Ouvrir en plein écran",target:nil,action:nil);full.frame=NSRect(x:0,y:5,width:350,height:25);full.state=(UserDefaults.standard.object(forKey:"dlNativeFullScreen")==nil || UserDefaults.standard.bool(forKey:"dlNativeFullScreen")) ? .on : .off
-  panel.addSubview(language);panel.addSubview(theme);panel.addSubview(full);a.accessoryView=panel;a.addButton(withTitle:"OK");a.addButton(withTitle:tr("Annuler"));a.beginSheetModal(for:window){r in guard r == .alertFirstButtonReturn else{return};UserDefaults.standard.set(codes[max(0,language.indexOfSelectedItem)],forKey:"dlLanguage");UserDefaults.standard.set(full.state == .on,forKey:"dlNativeFullScreen");self.buildMenus();self.web.evaluateJavaScript("window.dlSetLanguage('\(self.english ? "en" : "fr")');window.dlSetTheme('\(themes[max(0,theme.indexOfSelectedItem)])')")}
+  let full=NSButton(checkboxWithTitle:english ? "Launch in full screen" : "Ouvrir en plein écran",target:nil,action:nil);full.frame=NSRect(x:0,y:5,width:350,height:25);full.state=(UserDefaults.standard.object(forKey:"dlLaunchFullScreen21")==nil || UserDefaults.standard.bool(forKey:"dlLaunchFullScreen21")) ? .on : .off
+  panel.addSubview(language);panel.addSubview(theme);panel.addSubview(full);a.accessoryView=panel;a.addButton(withTitle:"OK");a.addButton(withTitle:tr("Annuler"));a.beginSheetModal(for:window){r in guard r == .alertFirstButtonReturn else{return};UserDefaults.standard.set(codes[max(0,language.indexOfSelectedItem)],forKey:"dlLanguage");UserDefaults.standard.set(full.state == .on,forKey:"dlLaunchFullScreen21");self.buildMenus();self.web.evaluateJavaScript("window.dlSetLanguage('\(self.english ? "en" : "fr")');window.dlSetTheme('\(themes[max(0,theme.indexOfSelectedItem)])')")}
  }
  var projectURL: URL?
  var dirty = false
@@ -30,12 +30,13 @@ final class App: NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKUIDe
   web = WKWebView(frame: .zero, configuration: config)
   web.uiDelegate = self; web.navigationDelegate = self
   window = NSWindow(contentRect: NSRect(x:0,y:0,width:1400,height:900), styleMask:[.titled,.closable,.miniaturizable,.resizable], backing:.buffered,defer:false)
-  window.delegate = self; window.title = "Dither Lab 2.1"; window.minSize = NSSize(width:900,height:550); window.contentView = web; window.center(); window.makeKeyAndOrderFront(nil)
+  window.delegate = self; window.title = "Dither Lab 2.2.3"; window.minSize = NSSize(width:900,height:550); window.contentView = web; window.center(); window.makeKeyAndOrderFront(nil)
   window.collectionBehavior.insert(.fullScreenPrimary)
+  if let screen = window.screen ?? NSScreen.main { window.setFrame(screen.visibleFrame, display: true) }
   buildMenus()
   if let url = Bundle.main.url(forResource:"index",withExtension:"html") { web.loadFileURL(url,allowingReadAccessTo:url.deletingLastPathComponent()) }
   NSApp.activate(ignoringOtherApps:true)
-  if UserDefaults.standard.object(forKey:"dlNativeFullScreen") == nil || UserDefaults.standard.bool(forKey:"dlNativeFullScreen") { DispatchQueue.main.async { [weak self] in guard let self = self, !self.window.styleMask.contains(.fullScreen) else {return}; self.window.toggleFullScreen(nil) } }
+  if UserDefaults.standard.object(forKey:"dlLaunchFullScreen21") == nil || UserDefaults.standard.bool(forKey:"dlLaunchFullScreen21") { DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { [weak self] in guard let self = self, self.window.isVisible, !self.window.styleMask.contains(.fullScreen) else {return}; self.window.makeKeyAndOrderFront(nil); self.window.toggleFullScreen(nil) } }
  }
  func buildMenus(){
   let menu = NSMenu(); let appItem = NSMenuItem(); menu.addItem(appItem); let appMenu = NSMenu(); appItem.submenu = appMenu; let settings = appMenu.addItem(withTitle:tr("Réglages…"),action:#selector(showSettings),keyEquivalent:","); settings.target=self; appMenu.addItem(withTitle:tr("Quitter Dither Lab"),action:#selector(NSApplication.terminate(_:)),keyEquivalent:"q")
@@ -48,8 +49,6 @@ final class App: NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKUIDe
   NSApp.mainMenu = menu
  }
  @objc func toggleFullScreen(){window.toggleFullScreen(nil)}
- func windowDidEnterFullScreen(_ notification: Notification){UserDefaults.standard.set(true,forKey:"dlNativeFullScreen")}
- func windowDidExitFullScreen(_ notification: Notification){UserDefaults.standard.set(false,forKey:"dlNativeFullScreen")}
  @objc func actualZoom(){web.evaluateJavaScript("window.dlViewCommand('actual')")}
  @objc func fitZoom(){web.evaluateJavaScript("window.dlViewCommand('fit')")}
  @objc func zoomIn(){web.evaluateJavaScript("window.dlViewCommand('in')")}

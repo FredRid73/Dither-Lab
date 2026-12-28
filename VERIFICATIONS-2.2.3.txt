@@ -1,0 +1,10 @@
+DITHER LAB 2.2.3 — FINALISATION
+28 décembre 2026
+
+- Épaisseur des lignes : 25–250 %, défaut 100 % ; pas de pixel inchangé.
+- Compatibilité : projets 2.2.2 enregistrés avec 251–400 % acceptés, puis ramenés à 250 % lors de l'ouverture. Préréglages plafonnés via la validation existante.
+- Comparaison exacte : HTML modifié uniquement pour le titre, la plage et la migration ; Swift et install.command : numéro de version.
+- JavaScript : syntaxe vérifiée ; script d'installation : bash -n OK.
+- Canvas natif sous Linux, mire grise : couverture des lignes droites, ondulées et croisées croissante de 175 à 250 % ; matrice Bayer inchangée aux pas 2, 16, 64 et 128.
+- Test de reprise de projet : la valeur 400 est acceptée et devient 250 dans l'état et le contrôle ; 125 est préservé ; une valeur hors de l'ancienne plage (401) est rejetée.
+- Algorithmes de rendu et SVG inchangés. Compilation Swift/WebKit sur macOS et contrôle de l'interface non réalisés pour cette révision.

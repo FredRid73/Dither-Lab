@@ -1,51 +1,70 @@
-# Dither Lab 2.1
+# Dither Lab 2.2.3
 
-Application macOS de traitement graphique : tramage, risographie, sérigraphie et photocopie. Version de clôture basée sur 1.9.23.
+**Atelier de tramage et de simulation d’impression pour macOS.**  
+**Halftone and print-simulation studio for macOS.**
 
-## Installation
-Décompresser l’archive, quitter toute ancienne instance, puis ouvrir Terminal dans le dossier décompressé et lancer `bash install.command`. Les outils de ligne de commande Xcode sont nécessaires. Le script compile et signe localement l’application dans `Build/Dither Lab.app`, puis l’ouvre. Conserver le dossier ou déplacer l’application dans Applications après avoir quitté celle-ci. La signature est locale, sans notarisation Apple. Le même identifiant d’application est conservé pour préserver les préférences.
+[Français](#français) · [English](#english) · [Historique / Changelog](CHANGELOG.md)
 
-## Utilisation
-1. Importer une image ou ouvrir un projet `.dlab`.
-2. Choisir un traitement dans le panneau gauche. Ajuster les niveaux d’entrée et de sortie dans le panneau droit.
-3. Régler la trame, le pas de pixel, la densité ou les paramètres propres au traitement. Les boutons de réinitialisation permettent de revenir aux valeurs initiales.
-4. En risographie ou sérigraphie, régler chaque encre indépendamment : couleur, séparation, fusion, opacité, densité, grain et défauts d’impression. Utiliser Solo ou Voir séparation pour contrôler une encre. Copier/coller les réglages entre encres sans modifier leur couleur.
-5. Enregistrer le projet pour conserver l’image et les réglages. Utiliser la bibliothèque de préréglages pour réutiliser les réglages sur d’autres images.
-6. Exporter en PNG ou SVG. Choisir les dimensions et la résolution ; pour le PNG multicouche, choisir le composite, les encres séparées ou les séparations monochromes. Le SVG multicouche conserve les groupes d’encres. Le menu ne propose plus de réduction de qualité vectorielle.
+## Français
 
-## Traitements
-- Diffusion d’erreur : Floyd–Steinberg, Atkinson, Jarvis–Judice–Ninke, Stucki, Burkes, Sierra.
-- Trames et valeurs : Bayer, seuil, aléatoire, points, lignes, postérisation, stochastique, stippling, moirage, ondulée et personnalisée.
-- Impression : risographie, sérigraphie et photocopie/Xerox.
+Dither Lab est une application graphique bilingue conçue pour explorer les trames, les textures et les techniques d’impression. Le traitement s’effectue localement et l’aperçu permet de comparer l’image source au résultat.
 
-## Raccourcis
-| Raccourci | Action |
-|---|---|
-| Cmd N / Cmd W | Nouveau projet / fermer le projet |
-| Cmd O | Ouvrir un projet |
-| Cmd I | Importer une image |
-| Cmd S | Enregistrer |
-| Cmd Maj S | Enregistrer sous |
-| Cmd E | Exporter |
-| Cmd Z / Cmd Maj Z | Annuler / rétablir |
-| Cmd 1 / Cmd 0 | Taille réelle / adapter |
-| Cmd Q | Quitter |
+### Traitements
+- Seuil et postérisation.
+- Trames AM de points, de lignes (droites, croisées, ondulées) et à motif personnalisé.
+- Trame FM stochastique circulaire et pointillisme organique.
+- Diffusion d’erreur (Floyd–Steinberg, Atkinson, Jarvis–Judice–Ninke, Stucki, Burkes, Sierra), bruit binaire, Bayer 8 × 8.
+- Simulations d’impression : risographie, sérigraphie et photocopie/Xerox.
 
-## Limites connues
-Le SVG peut être plus sombre dans Illustrator que dans Dither Lab. Cette différence est acceptée pour cette version. Les trames fines peuvent générer de nombreux tracés et ralentir Illustrator. Pour un rendu bitmap, privilégier le PNG. Aucun changement du moteur de rendu ou du mode SVG maximal n’a été effectué depuis 1.9.23. Les vérifications de syntaxe JavaScript et shell ont été réalisées ; la compilation et les tests macOS de cette version restent à effectuer sur le Mac.
+### Installation sur macOS
+1. Télécharger le code source (bouton **Code → Download ZIP**), puis décompresser l’archive.
+2. Quitter une éventuelle ancienne instance de Dither Lab.
+3. Dans Terminal, ouvrir le dossier décompressé et exécuter :
 
-## Sources et archivage
-`Sources/main.swift` : interface native et gestion des fichiers. `Sources/index.html` : interface et moteur graphique. `Sources/AppIcon.icns` : icône. `install.command` : compilation locale. Ne pas publier les projets personnels ni le dossier Build. Aucune licence de redistribution n’est imposée par cette archive ; choisir une licence avant publication publique si souhaité.
+   ```bash
+   bash install.command
+   ```
 
-### 2.0.1
-Suppression de la confirmation intermédiaire des statistiques SVG. Le choix du dossier et le moteur vectoriel restent inchangés.
+Le script requiert les outils de ligne de commande Xcode, compile l’application native en Swift et l’ouvre depuis `Build/Dither Lab.app`. La signature est locale ; l’application n’est pas notarisée par Apple. Aucune compilation sur macOS n’a été effectuée pendant la préparation de la 2.2.3 ; les versions précédentes ont été testées sur Mac Apple Silicon.
 
-### 2.1
-- Entrée valide les dialogues HTML, Échap annule ; Tab conserve la navigation dans les dialogues. Entrée dans un champ numérique valide uniquement la saisie.
+### Fonctionnement
+Importer une image ou ouvrir un projet `.dlab`, choisir un traitement, régler les niveaux et les paramètres, puis exporter en PNG ou SVG. Les réglages peuvent être sauvegardés dans des projets ou dans la bibliothèque de préréglages. Selon le traitement, on peut conserver les couleurs source ou choisir les couleurs d’encre et de papier.
 
-### Affichage 2.1
-Premier lancement en plein écran natif macOS. Ctrl + Cmd + F bascule le mode ; le dernier état est mémorisé. Les réglages des panneaux restent inchangés.
+La version 2.2.3 limite l’épaisseur des lignes à 25–250 % et conserve le pas de pixel de 1–128 px. Les projets 2.2.2 contenant des épaisseurs de 251–400 % sont ramenés à 250 % à l’ouverture.
 
-Export 2.1 : fichier unique enregistré directement avec un nom lié au traitement ; dossier uniquement pour plusieurs fichiers.
+### Limites connues
+Les SVG complexes peuvent être volumineux et ralentir les logiciels de dessin vectoriel. Les masques de couleur et les effets de mélange peuvent être interprétés différemment selon le logiciel. Pour une restitution bitmap, privilégier le PNG. Les simulations d’impression ne sont pas des épreuves colorimétriques certifiées.
 
-2.1 : correction de la transmission du nom source lors du chargement. Les anciens projets portant un nom erroné ne peuvent pas retrouver automatiquement le nom original. Moteur graphique inchangé.
+## English
+
+Dither Lab is a bilingual graphics application for exploring halftones, textures and print techniques. Processing takes place locally; the preview allows comparison with the source image.
+
+### Features
+- Threshold and posterization.
+- AM dot, line (straight, crossed and wavy) and custom-pattern screens.
+- Stochastic circular FM screening and organic stippling.
+- Error diffusion (Floyd–Steinberg, Atkinson, Jarvis–Judice–Ninke, Stucki, Burkes, Sierra), binary noise and Bayer 8 × 8.
+- Risograph, screen-printing and photocopier simulations.
+
+### Installation on macOS
+1. Download the source code (**Code → Download ZIP**) and extract the archive.
+2. Quit any running instance of Dither Lab.
+3. Open Terminal in the extracted folder and run:
+
+   ```bash
+   bash install.command
+   ```
+
+The script requires Xcode Command Line Tools, builds the native Swift application, signs it locally, and opens `Build/Dither Lab.app`. The app is not Apple-notarized. This 2.2.3 build has not been compiled on macOS during preparation; previous versions were tested on Apple Silicon.
+
+### Workflow
+Import an image or open a `.dlab` project, select a process, adjust tonal levels and settings, then export to PNG or SVG. Save projects and reusable presets. Depending on the process, use the source colours or choose ink and paper colours.
+
+Line thickness is limited to 25–250%; pixel step remains 1–128 px. Older 2.2.2 projects with line thickness between 251 and 400% are clamped to 250% on opening.
+
+### Known limitations
+Complex SVGs may be large and slow to edit. Mask and blending behaviour can vary between vector applications. Use PNG for bitmap fidelity. Print simulations are not certified colour proofs.
+
+---
+
+Technical details: [changelog](CHANGELOG.md) · [2.2.3 checks](VERIFICATIONS-2.2.3.txt).
