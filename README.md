@@ -71,7 +71,7 @@ Technical details: [changelog](CHANGELOG.md) · [2.2.3 checks](VERIFICATIONS-2.2
 
 ## Licence / License
 
-**© 2026 FredRId** — Conception graphique / Graphic design: FredRId. Développement assisté par ChatGPT / Development assisted by ChatGPT.
+**© 2026 FredRid** — Conception graphique / Graphic design: FredRid. Développement assisté par ChatGPT / Development assisted by ChatGPT.
 
 Dither Lab est gratuit pour les usages personnels, artistiques amateurs et pédagogiques autorisés. Tout usage commercial ou professionnel hors enseignement est interdit sans autorisation écrite préalable. Le logiciel est à code source consultable, mais n'est pas open source.
 
