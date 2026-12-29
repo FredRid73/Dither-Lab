@@ -68,3 +68,13 @@ Complex SVGs may be large and slow to edit. Mask and blending behaviour can vary
 ---
 
 Technical details: [changelog](CHANGELOG.md) · [2.2.3 checks](VERIFICATIONS-2.2.3.txt).
+
+## Licence / License
+
+**© 2026 FredRId** — Conception graphique / Graphic design: FredRId. Développement assisté par ChatGPT / Development assisted by ChatGPT.
+
+Dither Lab est gratuit pour les usages personnels, artistiques amateurs et pédagogiques autorisés. Tout usage commercial ou professionnel hors enseignement est interdit sans autorisation écrite préalable. Le logiciel est à code source consultable, mais n'est pas open source.
+
+Dither Lab is free for permitted personal, amateur artistic and educational use. Commercial or professional use outside teaching is prohibited without prior written permission. The software is source-available, not open source.
+
+[Licence du logiciel / Software licence](LICENSE.md) · [Licence de la documentation / Documentation licence](DOCUMENTATION-LICENSE.md).
