@@ -1,0 +1,118 @@
+name: Build macOS release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/build-macos.yml'
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing release tag (e.g. v2.2.3)'
+        required: true
+        default: 'v2.2.3'
+
+concurrency:
+  group: dither-lab-macos-${{ github.event.release.tag_name || inputs.tag || 'v2.2.3' }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 20
+    env:
+      RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag || 'v2.2.3' }}
+
+    steps:
+      - name: Checkout exact release source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.RELEASE_TAG }}
+          persist-credentials: false
+
+      - name: Compile Apple Silicon and Intel editions
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Invalid version tag: $RELEASE_TAG" >&2
+            exit 1
+          fi
+          version="${RELEASE_TAG#v}"
+          sdk="$(xcrun --sdk macosx --show-sdk-path)"
+          mkdir -p dist build
+          for arch in arm64 x86_64; do
+            if [[ "$arch" == arm64 ]]; then label=Apple-Silicon; else label=Intel; fi
+            app="$PWD/build/$label/Dither Lab.app"
+            mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
+            xcrun swiftc -O -sdk "$sdk" -target "$arch-apple-macosx13.0" \
+              -framework Cocoa -framework WebKit -framework UniformTypeIdentifiers \
+              Sources/main.swift -o "$app/Contents/MacOS/DitherLab"
+            cp Sources/AppIcon.icns Sources/index.html LICENSE.md "$app/Contents/Resources/"
+            cat > "$app/Contents/Info.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>CFBundleIconFile</key><string>AppIcon</string>
+            <key>CFBundleExecutable</key><string>DitherLab</string>
+            <key>CFBundleIdentifier</key><string>local.ditherlab.app</string>
+            <key>CFBundleName</key><string>Dither Lab</string>
+            <key>CFBundleDisplayName</key><string>Dither Lab</string>
+            <key>CFBundlePackageType</key><string>APPL</string>
+            <key>CFBundleShortVersionString</key><string>$version</string>
+            <key>CFBundleVersion</key><string>$version</string>
+            <key>LSMinimumSystemVersion</key><string>13.0</string>
+            <key>NSHumanReadableCopyright</key><string>© 2026 FredRid</string>
+            <key>NSHighResolutionCapable</key><true/>
+          </dict>
+          </plist>
+          EOF
+            plutil -lint "$app/Contents/Info.plist"
+            codesign --force --sign - "$app"
+            codesign --verify --deep --strict --verbose=2 "$app"
+            [[ "$(lipo -archs "$app/Contents/MacOS/DitherLab")" == "$arch" ]]
+            zip="$PWD/dist/Dither-Lab-$version-macOS-$label.zip"
+            ditto -c -k --sequesterRsrc --keepParent "$app" "$zip"
+            check="$PWD/build/check-$label"
+            mkdir -p "$check"
+            ditto -x -k "$zip" "$check"
+            test -x "$check/Dither Lab.app/Contents/MacOS/DitherLab"
+            test -s "$check/Dither Lab.app/Contents/Resources/index.html"
+            test -s "$check/Dither Lab.app/Contents/Resources/AppIcon.icns"
+            codesign --verify --deep --strict "$check/Dither Lab.app"
+            [[ "$(lipo -archs "$check/Dither Lab.app/Contents/MacOS/DitherLab")" == "$arch" ]]
+            unzip -tq "$zip"
+          done
+          shasum -a 256 dist/*.zip
+
+      - name: Preserve build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Dither-Lab-macOS
+          path: dist/*.zip
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Attach verified ZIPs to existing release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release view "$RELEASE_TAG" --json assets --jq '.assets[].name' > existing-assets.txt
+          for zip in dist/*.zip; do
+            name="$(basename "$zip")"
+            if grep -Fxq "$name" existing-assets.txt; then
+              echo "Asset already exists; keeping it unchanged: $name" >&2
+              continue
+            fi
+            gh release upload "$RELEASE_TAG" "$zip"
+          done
+          gh release view "$RELEASE_TAG" --json assets --jq '.assets[].name'
