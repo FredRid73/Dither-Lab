@@ -5,6 +5,19 @@
 
 [Français](#français) · [English](#english) · [Historique / Changelog](CHANGELOG.md)
 
+## Téléchargement / Download — Dither Lab 2.2.3
+
+**Application macOS prête à l'emploi / Ready-to-use macOS application**
+
+| Mac | Téléchargement / Download |
+| --- | --- |
+| Apple Silicon (M1, M2, M3, M4 et suivants) | **[⬇ Télécharger / Download Apple Silicon (.zip)](https://github.com/FredRid73/Dither-Lab/releases/download/v2.2.3/Dither-Lab-2.2.3-macOS-Apple-Silicon.zip)** |
+| Intel | **[⬇ Télécharger / Download Intel (.zip)](https://github.com/FredRid73/Dither-Lab/releases/download/v2.2.3/Dither-Lab-2.2.3-macOS-Intel.zip)** |
+
+**macOS 13 ou supérieur / macOS 13 or later.** Décompresser le ZIP, déplacer Dither Lab.app dans Applications et ouvrir. / Extract the ZIP, move Dither Lab.app to Applications and open it.
+
+[Mode d'emploi français (PDF)](https://github.com/FredRid73/Dither-Lab/releases/download/v2.2.3/Dither-Lab-2.2.3-Mode-emploi-FR.pdf) · [English user guide (PDF)](https://github.com/FredRid73/Dither-Lab/releases/download/v2.2.3/Dither-Lab-2.2.3-User-guide-EN.pdf) · [Toutes les versions / All releases](https://github.com/FredRid73/Dither-Lab/releases)
+
 ## Français
 
 Dither Lab est une application graphique bilingue conçue pour explorer les trames, les textures et les techniques d’impression. Le traitement s’effectue localement et l’aperçu permet de comparer l’image source au résultat.
@@ -17,15 +30,15 @@ Dither Lab est une application graphique bilingue conçue pour explorer les tram
 - Simulations d’impression : risographie, sérigraphie et photocopie/Xerox.
 
 ### Installation sur macOS
-1. Télécharger le code source (bouton **Code → Download ZIP**), puis décompresser l’archive.
-2. Quitter une éventuelle ancienne instance de Dither Lab.
-3. Dans Terminal, ouvrir le dossier décompressé et exécuter :
+**Aucune compilation, aucun Terminal et aucun Xcode nécessaires.**
 
-   ```bash
-   bash install.command
-   ```
+1. Téléchargez l'archive précompilée correspondant à votre Mac dans le tableau ci-dessus.
+2. Quittez toute ancienne instance de Dither Lab, puis décompressez l'archive ZIP.
+3. Déplacez **Dither Lab.app** dans le dossier **Applications**, puis ouvrez-la.
 
-Le script requiert les outils de ligne de commande Xcode, compile l’application native en Swift et l’ouvre depuis `Build/Dither Lab.app`. La signature est locale ; l’application n’est pas notarisée par Apple. Aucune compilation sur macOS n’a été effectuée pendant la préparation de la 2.2.3 ; les versions précédentes ont été testées sur Mac Apple Silicon.
+Configuration minimale : macOS 13 (Ventura). Les applications sont compilées séparément pour Apple Silicon et Intel et ne sont pas notarisées par Apple. Si macOS bloque le premier lancement, vérifiez l'origine du téléchargement et utilisez, si nécessaire, l'autorisation proposée dans **Réglages Système → Confidentialité et sécurité**.
+
+Le bouton vert **Code → Download ZIP** télécharge uniquement les sources, destinées aux personnes souhaitant compiler elles-mêmes le logiciel. Il ne faut pas utiliser cette archive pour l'installation normale. Le script `install.command` est réservé à la compilation depuis les sources.
 
 ### Fonctionnement
 Importer une image ou ouvrir un projet `.dlab`, choisir un traitement, régler les niveaux et les paramètres, puis exporter en PNG ou SVG. Les réglages peuvent être sauvegardés dans des projets ou dans la bibliothèque de préréglages. Selon le traitement, on peut conserver les couleurs source ou choisir les couleurs d’encre et de papier.
@@ -47,15 +60,15 @@ Dither Lab is a bilingual graphics application for exploring halftones, textures
 - Risograph, screen-printing and photocopier simulations.
 
 ### Installation on macOS
-1. Download the source code (**Code → Download ZIP**) and extract the archive.
-2. Quit any running instance of Dither Lab.
-3. Open Terminal in the extracted folder and run:
+**No compilation, Terminal or Xcode required.**
 
-   ```bash
-   bash install.command
-   ```
+1. Download the prebuilt archive for your Mac from the table above.
+2. Quit any running instance of Dither Lab, then extract the ZIP archive.
+3. Move **Dither Lab.app** to the **Applications** folder and open it.
 
-The script requires Xcode Command Line Tools, builds the native Swift application, signs it locally, and opens `Build/Dither Lab.app`. The app is not Apple-notarized. This 2.2.3 build has not been compiled on macOS during preparation; previous versions were tested on Apple Silicon.
+Minimum requirement: macOS 13 (Ventura). Separate Apple Silicon and Intel builds are provided; they are not notarized by Apple. If macOS blocks the first launch, verify the download source and, if necessary, use the approval offered in **System Settings → Privacy & Security**.
+
+The green **Code → Download ZIP** button downloads source files only, for users who wish to compile the application themselves. Do not use that archive for a normal installation. The `install.command` script is reserved for source builds.
 
 ### Workflow
 Import an image or open a `.dlab` project, select a process, adjust tonal levels and settings, then export to PNG or SVG. Save projects and reusable presets. Depending on the process, use the source colours or choose ink and paper colours.
